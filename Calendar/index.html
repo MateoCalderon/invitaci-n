@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calendario de adviento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NIEVE DE FONDO (solo en la pantalla de la puerta) -->
+  <canvas id="nieve-fondo" aria-hidden="true"></canvas>
+
+  <!-- PÁGINA 1: EL PUEBLITO Y LA CASA CON LA PUERTA -->
+  <main id="puerta" class="pantalla activa">
+    <div class="textos">
+      <p class="mini-titulo">Con cariño para tu Diciembre</p>
+      <h1 class="titulo-puerta"><span data-el>Sorpresas</span> te esperan dentro!</h1>
+    </div>
+
+    <div class="escena" id="escena">
+
+      <!-- fondo: tocones de madera, casitas lejanas y árboles -->
+      <svg class="capa" viewBox="0 0 500 600" aria-hidden="true">
+        <defs>
+          <radialGradient id="calido" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".38"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+          <linearGradient id="vidrio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#f2b155"/></linearGradient>
+          <symbol id="ven" viewBox="0 0 14 20"><rect width="14" height="20" rx="1.5" fill="url(#vidrio)"/><path d="M7 0V20M0 10H14" stroke="#4a3426" stroke-width="1.3"/></symbol>
+          <symbol id="pino" viewBox="0 0 100 140">
+            <rect x="44" y="118" width="12" height="22" fill="#4a3426"/>
+            <polygon points="50,62 8,124 92,124" fill="#1f5f3a"/>
+            <polygon points="50,32 16,92 84,92" fill="#256c43"/>
+            <polygon points="50,4 26,58 74,58" fill="#2c7a4c"/>
+            <g fill="#f4f8fb"><polygon points="50,62 30,94 42,87 50,98 58,87 70,94"/><polygon points="50,32 33,63 43,57 50,67 57,57 67,63"/><polygon points="50,4 38,31 46,25 50,33 54,25 62,31"/></g>
+          </symbol>
+        </defs>
+
+        <ellipse cx="260" cy="330" rx="270" ry="220" fill="url(#calido)"/>
+
+        <!-- tocón de atrás -->
+        <g transform="translate(250 340)">
+          <ellipse cx="0" cy="24" rx="255" ry="36" fill="#5a3d25"/>
+          <rect x="-255" y="0" width="510" height="24" fill="#6a4a2e"/>
+          <ellipse rx="255" ry="36" fill="#b78a5b" stroke="#5a3d25" stroke-width="3"/>
+          <g fill="none" stroke="#9a7048" stroke-width="1.5"><ellipse rx="205" ry="28"/><ellipse rx="150" ry="21"/><ellipse rx="95" ry="13"/></g>
+        </g>
+
+        <!-- ayuntamiento -->
+        <g transform="translate(335 346)">
+          <rect x="-95" y="-150" width="190" height="150" fill="#e4cf9f"/>
+          <rect x="-95" y="-150" width="190" height="150" fill="url(#calido)"/>
+          <path d="M-95 -150V0M-63 -150V0M-31 -150V0M0 -150V0M31 -150V0M63 -150V0M95 -150V0M-95 -100H95M-95 -50H95" stroke="#2f2219" stroke-width="3" fill="none"/>
+          <g data-ventanas="-79,-47,-15.5,15.5,47,79|-136,-86,-36"></g>
+          <rect x="-88" y="-215" width="46" height="66" fill="#e0c995"/>
+          <rect x="42" y="-215" width="46" height="66" fill="#e0c995"/>
+          <g data-ventanas="-65,65|-200"></g>
+          <polygon points="-96,-212 -65,-312 -34,-212" fill="#3d3b4a"/>
+          <polygon points="-65,-312 -34,-212 -50,-212" fill="#4f4e61"/>
+          <polygon points="34,-212 65,-312 96,-212" fill="#3d3b4a"/>
+          <polygon points="65,-312 96,-212 80,-212" fill="#4f4e61"/>
+          <polygon points="-100,-150 -62,-168 62,-168 100,-150" fill="#3d3b4a"/>
+          <polygon points="-24,-166 0,-204 24,-166" fill="#e0c995" stroke="#3d3b4a" stroke-width="4"/>
+          <circle cx="0" cy="-180" r="8" fill="#d9b24a" stroke="#2f2219" stroke-width="1.6"/>
+          <rect x="-14" y="-34" width="28" height="34" fill="#f2b155"/>
+          <rect x="-22" y="-5" width="44" height="5" fill="#8d7a62"/>
+          <g stroke="#f7fbff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"><path d="M-96 -212L-65 -312L-34 -212"/><path d="M34 -212L65 -312L96 -212"/></g>
+        </g>
+
+        <!-- casita roja de la izquierda -->
+        <g transform="translate(58 346)">
+          <rect x="-48" y="-100" width="96" height="100" fill="#e6d6b2"/>
+          <path d="M-48 -100V0M0 -100V0M48 -100V0M-48 -50H48" stroke="#2f2219" stroke-width="3" fill="none"/>
+          <g data-ventanas="-24,24|-86,-40"></g>
+          <polygon points="-60,-98 0,-172 60,-98" fill="#a8452f"/>
+          <polygon points="-42,-100 0,-150 42,-100" fill="#e6d6b2"/>
+          <g data-ventanas="0|-128"></g>
+        </g>
+
+        <!-- torre con techo verde y casa de la derecha -->
+        <g transform="translate(450 346)">
+          <rect x="-4" y="-120" width="90" height="120" fill="#e6d6b2"/>
+          <path d="M-4 -60H86M40 -120V0" stroke="#2f2219" stroke-width="3" fill="none"/>
+          <polygon points="-12,-118 41,-172 94,-118" fill="#b23a2a"/>
+          <g data-ventanas="18,62|-100,-42"></g>
+          <rect x="-42" y="-170" width="38" height="170" fill="#eadcbb"/>
+          <path d="M-42 -85H-4M-42 -170V0M-4 -170V0" stroke="#2f2219" stroke-width="3" fill="none"/>
+          <g data-ventanas="-23|-150,-105,-40"></g>
+          <polygon points="-50,-170 -23,-248 4,-170" fill="#2f8f4f"/>
+          <polygon points="-23,-248 4,-170 -10,-170" fill="#3fa862"/>
+          <circle cx="-23" cy="-251" r="4" fill="#e9b949"/>
+        </g>
+
+        <!-- tocón de adelante (la casa se apoya aquí) -->
+        <g transform="translate(250 505)">
+          <ellipse cx="0" cy="36" rx="300" ry="46" fill="#5a3d25"/>
+          <rect x="-300" y="0" width="600" height="36" fill="#6a4a2e"/>
+          <ellipse rx="300" ry="46" fill="#b78a5b" stroke="#5a3d25" stroke-width="3"/>
+          <g fill="none" stroke="#9a7048" stroke-width="1.6"><ellipse rx="245" ry="37"/><ellipse rx="190" ry="29"/><ellipse rx="135" ry="21"/><ellipse rx="80" ry="12"/></g>
+          <path d="M-300 6Q-150 22 0 16T300 6" fill="none" stroke="#8a6140" stroke-width="1" opacity=".5"/>
+        </g>
+      </svg>
+
+      <!-- LA CASA DE LA PUERTA -->
+      <div class="casa">
+        <svg class="capa" viewBox="0 0 200 260" aria-hidden="true">
+          <rect x="150" y="24" width="16" height="44" fill="#6b5a4a"/>
+          <rect x="146" y="19" width="24" height="8" fill="#4a3b30"/>
+          <polygon points="100,6 3,107 197,107" fill="#3a2c26"/>
+          <path d="M30 84H170M44 66H156M58 48H142M72 30H128" stroke="#fff" stroke-opacity=".07" stroke-width="2" fill="none"/>
+          <polygon points="100,28 27,105 173,105" fill="#eadcbb"/>
+          <path d="M100 28V105M100 62L62 105M100 62L138 105M40 88H160" stroke="#2f2219" stroke-width="3" fill="none"/>
+          <path d="M100 28L27 105M100 28L173 105" stroke="#f3e9d6" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <g data-ventanas="100|62|16" data-postigos></g>
+
+          <rect x="18" y="104" width="164" height="148" fill="#eadcbb"/>
+          <rect x="12" y="100" width="176" height="8" fill="#2f2219"/>
+          <path d="M18 108V252M182 108V252M60 108V252M140 108V252M78 160V252M122 160V252M18 160H182M18 192H182M12 250H188" stroke="#2f2219" stroke-width="3.4" fill="none"/>
+          <path d="M60 108L78 160M78 108L60 160M122 108L140 160M140 108L122 160M60 192L78 250M78 192L60 250M122 192L140 250M140 192L122 250" stroke="#2f2219" stroke-width="2.4" fill="none"/>
+          <g data-ventanas="36,100,164|114|18" data-postigos></g>
+          <g data-ventanas="38,162|202|22" data-postigos></g>
+
+          <rect x="62" y="164" width="76" height="22" rx="2" fill="#f8f3e6" stroke="#2f2219" stroke-width="1.6"/>
+          <text id="rotulo" x="100" y="179.5" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="13" fill="#2f2219" data-Casa>HERE!</text>
+
+          <rect x="77" y="193" width="46" height="59" fill="#f6efe0" stroke="#2f2219" stroke-width="1.5"/>
+          <rect x="82" y="198" width="36" height="54" fill="#f6c76a"/>
+
+          <path d="M100 6L3 107M100 6L197 107" stroke="#f7fbff" stroke-width="5" stroke-linecap="round" opacity=".95"/>
+          <g fill="#f4f8fb"><ellipse cx="30" cy="252" rx="26" ry="5"/><ellipse cx="170" cy="252" rx="24" ry="5"/><ellipse cx="100" cy="255" rx="32" ry="4"/><ellipse cx="158" cy="20" rx="12" ry="4"/></g>
+        </svg>
+
+        <button id="btn-puerta" class="puerta" aria-label="Llamar a la puerta para entrar">
+          <span class="interior"></span>
+          <span class="hoja hoja-izq"></span>
+          <span class="hoja hoja-der"></span>
+        </button>
+        <span class="resplandor"></span>
+      </div>
+
+      <!-- árboles y figuritas al frente -->
+      <svg class="capa" viewBox="0 0 500 600" aria-hidden="true">
+        <defs>
+          <pattern id="hierba" width="14" height="30" patternUnits="userSpaceOnUse"><path d="M0 30L3 6L6 30M5 30L9 12L12 30M9 30L13 4L14 30" fill="#2a6b3a"/></pattern>
+        </defs>
+        <use href="#pino" x="-48" y="338" width="136" height="190"/>
+        <polygon points="20,332 23,340 32,341 25,346 27,355 20,350 13,355 15,346 8,341 17,340" fill="#f0c35a" class="v"/>
+        <g class="luces">
+          <circle cx="16" cy="388" r="2.6"/><circle cx="34" cy="404" r="2.6"/><circle cx="2" cy="428" r="2.6"/><circle cx="40" cy="440" r="2.6"/>
+          <circle cx="-12" cy="462" r="2.6"/><circle cx="52" cy="474" r="2.6"/><circle cx="14" cy="498" r="2.6"/><circle cx="62" cy="506" r="2.6"/>
+        </g>
+        <use href="#pino" x="64" y="464" width="54" height="76"/>
+
+        <use href="#pino" x="352" y="398" width="100" height="140"/>
+        <use href="#pino" x="446" y="471" width="42" height="59"/>
+        <ellipse cx="414" cy="536" rx="44" ry="8" fill="#f2f6fa"/>
+        <g>
+          <rect x="396" y="518" width="9" height="16" rx="3" fill="#b02a37"/><circle cx="400.5" cy="515" r="4.4" fill="#f0c9a0"/><path d="M396 514a4.5 4.5 0 0 1 9 0z" fill="#b02a37"/>
+          <rect x="410" y="514" width="10" height="20" rx="3" fill="#e0b13d"/><circle cx="415" cy="510" r="4.6" fill="#f0c9a0"/><path d="M410 509a5 5 0 0 1 10 0z" fill="#8a5a2b"/>
+          <rect x="423" y="520" width="9" height="14" rx="3" fill="#3d6fb0"/><circle cx="427.5" cy="517" r="4.2" fill="#f0c9a0"/><path d="M423 516a4.5 4.5 0 0 1 9 0z" fill="#e8e1d2"/>
+        </g>
+
+        <rect x="0" y="566" width="500" height="34" fill="url(#hierba)"/>
+        <rect x="0" y="588" width="500" height="12" fill="#17452a"/>
+      </svg>
+    </div>
+
+    <p class="llama">Llama para entrar</p>
+    <div class="destello" id="destello"></div>
+  </main>
+
+  <!-- PÁGINA 2: LOS 24 REGALOS -->
+  <main id="calendario" class="pantalla">
+    <header class="cabecera">
+      <p class="para">Para</p>
+      <h2 class="nombre" data-titulo>Mente de Tiburón</h2>
+      <p class="intro">Este diciembre, para que cada día veas una pequeña sorpresa y recuerdes que eres una buena persona.</p>
+      <p class="firma">Con cariño
+    </header>
+
+    <div id="rejilla" class="rejilla" role="list"></div>
+
+    <button id="btn-volver-cal" class="btn-texto">Volver a la puerta</button>
+  </main>
+
+  <!-- VENTANA DEL REGALO (sobre el calendario) -->
+  <div id="modal-regalo" class="modal" aria-hidden="true">
+    <div class="modal-fondo" data-cerrar="regalo"></div>
+    <canvas id="nieve" aria-hidden="true"></canvas>
+    <section class="marco" role="dialog" aria-modal="true" aria-labelledby="regalo-titulo">
+      <div class="decor" id="decor" aria-hidden="true"></div>
+      <div class="marco-contenido">
+        <p id="regalo-dia" class="regalo-dia"></p>
+        <h3 id="regalo-titulo" class="regalo-titulo"></h3>
+        <div id="regalo-cuerpo" class="regalo-cuerpo"></div>
+      </div>
+      <button id="btn-x" class="btn-x" aria-label="Cerrar y volver a los regalos">&times;</button>
+    </section>
+  </div>
+
+  <!-- CUADRO "AÚN NO" -->
+  <div id="modal-espera" class="modal" aria-hidden="true">
+    <div class="modal-fondo" data-cerrar="espera"></div>
+    <section class="aviso" role="alertdialog" aria-modal="true" aria-labelledby="aviso-titulo">
+      <h3 id="aviso-titulo">No desesperes</h3>
+      <p>Tendrás que esperar para poder ver esto.</p>
+      <button id="btn-aviso" class="btn-llenar">Cerrar</button>
+    </section>
+  </div>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
