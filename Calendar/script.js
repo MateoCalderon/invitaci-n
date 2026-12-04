@@ -19,7 +19,7 @@ const CONFIG = {
   Pon tus fotos y gifs en la carpeta "regalos/". Usa \n para saltos de línea.
 */
 const REGALOS = [
-  /* 1  */ { tipo: "mixto", src: "rosas.jpg", texto: "Lindo Diciembre 🫶. \nPodemos comenzar con un café, no olvides pedirmelo Mente de Tiburón." },
+  /* 1  */ { tipo: "mixto", src: "cafe.jpg", texto: "Lindo Diciembre 🫶. \nPodemos comenzar con un café, no olvides pedirmelo Mente de Tiburón." },
   /* 2  */ { tipo: "mixto", src: "chimenea.gif", titulo: "La mejor Patrona", texto: "Me encanta cómo contigo todo es natural y podemos hablar y hasta llegar a reflexionar muchas cosas, se siente tan calido que puedo llegar a hablar horas contigo ❤️." },
   /* 3  */ { tipo: "mixto", src: "rosas.jpg", titulo: "Un Presente", texto: "Te ganaste este regalo! Puedes canjearlo cuando nos veamos 🥰" },
   /* 4  */ { tipo: "mixto", titulo: "Otro Presente", src: "medias.jpg", texto: "Estas muy afortunada! ✨ Puedes canjearlo para ir a la par" },
