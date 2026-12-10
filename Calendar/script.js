@@ -28,7 +28,7 @@ const REGALOS = [
   /* 7  */ { tipo: "mixto", titulo: "Mente de Tiburón 🦈 ", src: "CEO.jpg", texto: "Dicen que los tiburones nunca dejan de avanzar, y creo que algo de eso tienes tú! Esa cabeza tuya, tus ideas y esa manera tan particular que tienes de ver las cosas me darán la razón de que algún día estarás en lo más alto. \nSigue siendo esa persona tan increíble ❤️" },
   /* 8  */ { tipo: "mixto", titulo: "Una dulce construcción 🍪", src: "casa.gif", texto: "Era obvio que un día no bastaría para hacer todas las cosas que quedamos \nPor eso aún puedes reclamar otro día para poder hacer las cosas que nos faltaron, así como costruir una casita de jengibre ❤️✨" },
   /* 9  */ { tipo: "mixto", src: "9.jpg", titulo: "Palabras de un subdito JAJA ❤️", texto: "Espero que nunca te falten motivos para sonreír y personas que te recuerden lo increíble que eres. A veces uno coincide con personas que hacen más bonitos los días sin siquiera proponérselo, y me alegra mucho que tú seas una de ellas. 🫶🏻" },
-  /* 10 */ { tipo: "texto", titulo: "Regalo 10", texto: "Escribe aquí tu mensaje." },
+  /* 10 */ { tipo: "mixto", titulo: "Otro Regalo 🎁", src: "10.jpg", texto: "Mente de Tiburón, estas de suerte te topaste con este presente 🫶🏻" },
   /* 11 */ { tipo: "texto", titulo: "Regalo 11", texto: "Escribe aquí tu mensaje." },
   /* 12 */ { tipo: "texto", titulo: "Regalo 12", texto: "Escribe aquí tu mensaje." },
   /* 13 */ { tipo: "texto", titulo: "Regalo 13", texto: "Escribe aquí tu mensaje." },
