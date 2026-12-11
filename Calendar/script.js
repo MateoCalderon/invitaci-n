@@ -7,6 +7,8 @@ const CONFIG = {
   anio: 2026,                    // año del calendario (diciembre de este año)
   titulo: "Mente de Tiburón",    // título grande de la segunda página
   modoPrueba: true,              // true = funciona index.html?dia=5 para probar. Ponlo en false ANTES de enviarlo.
+  musica: "",  // canción por defecto al abrir cualquier regalo ("" = sin música)
+  volumen: 0.4,                  // de 0 a 1
 };
 
 /*
@@ -16,20 +18,25 @@ const CONFIG = {
     { tipo: "gif",    titulo: "...", src: "regalos/abrazo.gif", pie: "..." }
     { tipo: "mixto",  titulo: "...", src: "regalos/foto2.jpg", texto: "..." }   -> texto arriba y foto (o gif) abajo
 
+  Música (opcional) en cualquier regalo:
+    musica: "musica/cancion.mp3"   -> suena esa canción en vez de la de CONFIG
+    inicio: 42                     -> empieza en el segundo 42 (por ejemplo, en el coro)
+    musica: ""                     -> ese regalo se abre sin música
+
   Pon tus fotos y gifs en la carpeta "regalos/". Usa \n para saltos de línea.
 */
 const REGALOS = [
   /* 1  */ { tipo: "mixto", src: "cafe.jpg", texto: "Lindo Diciembre 🫶. \nPodemos comenzar con un café, no olvides pedirmelo Mente de Tiburón." },
   /* 2  */ { tipo: "mixto", src: "chimenea.gif", titulo: "La mejor Patrona", texto: "Me encanta cómo contigo todo es natural y podemos hablar y hasta llegar a reflexionar muchas cosas, se siente tan calido que puedo llegar a hablar horas contigo ❤️." },
-  /* 3  */ { tipo: "mixto", src: "rosas.jpg", titulo: "Un Presente", texto: "Te ganaste este regalo! Puedes canjearlo cuando nos veamos 🥰" },
+  /* 3  */ { tipo: "mixto", src: "cafe.jpg", titulo: "Un Presente", texto: "Te ganaste este regalo! Puedes canjearlo cuando nos veamos 🥰" },
   /* 4  */ { tipo: "mixto", titulo: "Otro Presente", src: "medias.jpg", texto: "Estas muy afortunada! ✨ Puedes canjearlo para ir a la par" },
-  /* 5  */ { tipo: "mixto", titulo: "Para recordarte que eres una gran persona 🫶❤️", src: "perrito.gif", texto: "Llegaras muy lejos Mente de Tiburó jamás dudes de eso" },
-  /* 6  */ { tipo: "mixto", titulo: "✨Hoy es el diaaa!!!✨", src: "amigos.jpg", texto: "Este día te lo dedico a tí 🫶❤️ espero que te guste!! \nSin importar que suceda, eres de las personas mas bonitas que he podido conocer" },
-  /* 7  */ { tipo: "mixto", titulo: "Mente de Tiburón 🦈 ", src: "CEO.jpg", texto: "Dicen que los tiburones nunca dejan de avanzar, y creo que algo de eso tienes tú! Esa cabeza tuya, tus ideas y esa manera tan particular que tienes de ver las cosas me darán la razón de que algún día estarás en lo más alto. \nSigue siendo esa persona tan increíble ❤️" },
-  /* 8  */ { tipo: "mixto", titulo: "Una dulce construcción 🍪", src: "casa.gif", texto: "Era obvio que un día no bastaría para hacer todas las cosas que quedamos \nPor eso aún puedes reclamar otro día para poder hacer las cosas que nos faltaron, así como costruir una casita de jengibre ❤️✨" },
-  /* 9  */ { tipo: "mixto", src: "9.jpg", titulo: "Palabras de un subdito JAJA ❤️", texto: "Espero que nunca te falten motivos para sonreír y personas que te recuerden lo increíble que eres. A veces uno coincide con personas que hacen más bonitos los días sin siquiera proponérselo, y me alegra mucho que tú seas una de ellas. 🫶🏻" },
-  /* 10 */ { tipo: "mixto", titulo: "Otro Regalo 🎁", src: "10.jpg", texto: "Mente de Tiburón, estas de suerte te topaste con este presente 🫶🏻" },
-  /* 11 */ { tipo: "texto", titulo: "Regalo 11", texto: "Escribe aquí tu mensaje." },
+  /* 5  */ { tipo: "mixto", titulo: "Para recordarte que eres una gran persona 🫶❤️", src: "perrito.gif", texto: "Llegaras muy lejos Mente de Tiburón jamás dudes de eso" },
+  /* 6  */ { tipo: "mixto", titulo: "✨Hoy es el diaaa!!!✨", src: "regalos/amigos.jpg", texto: "Este día te lo dedico a tí 🫶❤️ espero que te guste!! \nSin importar que suceda, eres de las personas mas bonitas que he podido conocer" },
+  /* 7  */ { tipo: "mixto", titulo: "Mente de Tiburón 🦈 ", src: "regalos/CEO.jpg", texto: "Dicen que los tiburones nunca dejan de avanzar, y creo que algo de eso tienes tú! Esa cabeza tuya, tus ideas y esa manera tan particular que tienes de ver las cosas me darán la razón de que algún día estarás en lo más alto. \nSigue siendo esa persona tan increíble ❤️" },
+  /* 8  */ { tipo: "mixto", titulo: "Una dulce construcción 🍪", src: "regalos/casa.gif", texto: "Era obvio que un día no bastaría para hacer todas las cosas que quedamos \nPor eso aún puedes reclamar otro día para poder hacer las cosas que nos faltaron, así como costruir una casita de jengibre ❤️✨" },
+  /* 9  */ { tipo: "mixto", src: "regalos/9.jpg", titulo: "Palabras de un subdito JAJA ❤️", texto: "Espero que nunca te falten motivos para sonreír y personas que te recuerden lo increíble que eres. A veces uno coincide con personas que hacen más bonitos los días sin siquiera proponérselo, y me alegra mucho que tú seas una de ellas. 🫶🏻" },
+  /* 10 */ { tipo: "mixto", titulo: "Otro Regalo 🎁", src: "regalos/10.jpg", texto: "Mente de Tiburón, estas de suerte te topaste con este presente 🫶🏻 no olvides canjearlo la proxima que nos veamos" },
+  /* 11 */ { tipo: "mixto", src: "11.gif", titulo: "Otra cosa mas que podemos hacer 📝", texto: "No pudimos sacar los prohibidos asi que la proxima podemos sacar los navideños 🎄🕺 JAJAJA", musica: "navidad.mp3" },
   /* 12 */ { tipo: "texto", titulo: "Regalo 12", texto: "Escribe aquí tu mensaje." },
   /* 13 */ { tipo: "texto", titulo: "Regalo 13", texto: "Escribe aquí tu mensaje." },
   /* 14 */ { tipo: "texto", titulo: "Regalo 14", texto: "Escribe aquí tu mensaje." },
@@ -219,6 +226,7 @@ function alPulsar(n, boton) {
   }
   mostrarRegalo(n);
   abrirModal("regalo");
+  reproducirMusica(REGALOS[n - 1]);
   lanzarNieve();
   pintarRejilla();                      // la casilla pasa a verse en mini detrás de la ventana
 }
@@ -265,6 +273,33 @@ function mostrarRegalo(n) {
   cuerpo.scrollTop = 0;
 }
 
+/* ----- Música al abrir un regalo ----- */
+const audio = new Audio();
+audio.loop = true;
+let fundido = null;
+
+function reproducirMusica(r) {
+  const src = r.musica !== undefined ? r.musica : CONFIG.musica;
+  clearInterval(fundido);
+  if (!src) { audio.pause(); return; }
+  if (audio.src !== new URL(src, location.href).href) audio.src = src;
+  audio.volume = CONFIG.volumen ?? 0.6;
+  audio.currentTime = r.inicio || 0;
+  audio.play().catch(() => { /* archivo no encontrado o el navegador lo bloqueó */ });
+}
+
+function pararMusica() {
+  if (audio.paused) return;
+  clearInterval(fundido);
+  const inicial = audio.volume;
+  let paso = 0;
+  fundido = setInterval(() => {       // baja el volumen poco a poco y luego pausa
+    paso++;
+    audio.volume = Math.max(0, inicial * (1 - paso / 12));
+    if (paso >= 12) { clearInterval(fundido); audio.pause(); }
+  }, 40);
+}
+
 /* ----- Modales ----- */
 let ultimoFoco = null;
 
@@ -281,6 +316,7 @@ function cerrarModal(cual) {
   if (!m.classList.contains("abierto")) return;
   m.classList.remove("abierto");
   m.setAttribute("aria-hidden", "true");
+  if (cual === "regalo") pararMusica();
   if (ultimoFoco && document.body.contains(ultimoFoco)) ultimoFoco.focus({ preventScroll: true });
 }
 
