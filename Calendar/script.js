@@ -7,8 +7,9 @@ const CONFIG = {
   anio: 2026,                    // año del calendario (diciembre de este año)
   titulo: "Mente de Tiburón",    // título grande de la segunda página
   modoPrueba: true,              // true = funciona index.html?dia=5 para probar. Ponlo en false ANTES de enviarlo.
-  musica: "",  // canción por defecto al abrir cualquier regalo ("" = sin música)
-  volumen: 0.4,                  // de 0 a 1
+  musica: "",                    // canción por defecto para todos ("" = solo suenan los regalos que tengan su propia música)
+  volumen: 0.6,                  // de 0 a 1
+  ntfyTema: "adviento-mente-tiburon-7x9k2m",  // tu canal de notificaciones (ntfy.sh)
 };
 
 /*
@@ -17,6 +18,10 @@ const CONFIG = {
     { tipo: "imagen", titulo: "...", src: "regalos/foto1.jpg", pie: "..." }
     { tipo: "gif",    titulo: "...", src: "regalos/abrazo.gif", pie: "..." }
     { tipo: "mixto",  titulo: "...", src: "regalos/foto2.jpg", texto: "..." }   -> texto arriba y foto (o gif) abajo
+
+  Elegir una opción (opcional) en cualquier regalo, y te llega una notificación:
+    pregunta: "¿A dónde vamos?", opciones: ["Cine", "Pizza", "Parque"]       (solo texto)
+    opciones con imagen: [{ texto: "Pizza", imagen: "regalos/pizza.jpg", mensaje: "..." }, ...]
 
   Música (opcional) en cualquier regalo:
     musica: "musica/cancion.mp3"   -> suena esa canción en vez de la de CONFIG
@@ -31,13 +36,16 @@ const REGALOS = [
   /* 3  */ { tipo: "mixto", src: "cafe.jpg", titulo: "Un Presente", texto: "Te ganaste este regalo! Puedes canjearlo cuando nos veamos 🥰" },
   /* 4  */ { tipo: "mixto", titulo: "Otro Presente", src: "medias.jpg", texto: "Estas muy afortunada! ✨ Puedes canjearlo para ir a la par" },
   /* 5  */ { tipo: "mixto", titulo: "Para recordarte que eres una gran persona 🫶❤️", src: "perrito.gif", texto: "Llegaras muy lejos Mente de Tiburón jamás dudes de eso" },
-  /* 6  */ { tipo: "mixto", titulo: "✨Hoy es el diaaa!!!✨", src: "amigos.jpg", texto: "Este día te lo dedico a tí 🫶❤️ espero que te guste!! \nSin importar que suceda, eres de las personas mas bonitas que he podido conocer" },
-  /* 7  */ { tipo: "mixto", titulo: "Mente de Tiburón 🦈 ", src: "CEO.jpg", texto: "Dicen que los tiburones nunca dejan de avanzar, y creo que algo de eso tienes tú! Esa cabeza tuya, tus ideas y esa manera tan particular que tienes de ver las cosas me darán la razón de que algún día estarás en lo más alto. \nSigue siendo esa persona tan increíble ❤️" },
-  /* 8  */ { tipo: "mixto", titulo: "Una dulce construcción 🍪", src: "casa.gif", texto: "Era obvio que un día no bastaría para hacer todas las cosas que quedamos \nPor eso aún puedes reclamar otro día para poder hacer las cosas que nos faltaron, así como costruir una casita de jengibre ❤️✨" },
-  /* 9  */ { tipo: "mixto", src: "9.jpg", titulo: "Palabras de un subdito JAJA ❤️", texto: "Espero que nunca te falten motivos para sonreír y personas que te recuerden lo increíble que eres. A veces uno coincide con personas que hacen más bonitos los días sin siquiera proponérselo, y me alegra mucho que tú seas una de ellas. 🫶🏻" },
-  /* 10 */ { tipo: "mixto", titulo: "Otro Regalo 🎁", src: "10.jpg", texto: "Mente de Tiburón, estas de suerte te topaste con este presente 🫶🏻 no olvides canjearlo la proxima que nos veamos" },
+  /* 6  */ { tipo: "mixto", titulo: "✨Hoy es el diaaa!!!✨", src: "regalos/amigos.jpg", texto: "Este día te lo dedico a tí 🫶❤️ espero que te guste!! \nSin importar que suceda, eres de las personas mas bonitas que he podido conocer" },
+  /* 7  */ { tipo: "mixto", titulo: "Mente de Tiburón 🦈 ", src: "regalos/CEO.jpg", texto: "Dicen que los tiburones nunca dejan de avanzar, y creo que algo de eso tienes tú! Esa cabeza tuya, tus ideas y esa manera tan particular que tienes de ver las cosas me darán la razón de que algún día estarás en lo más alto. \nSigue siendo esa persona tan increíble ❤️" },
+  /* 8  */ { tipo: "mixto", titulo: "Una dulce construcción 🍪", src: "regalos/casa.gif", texto: "Era obvio que un día no bastaría para hacer todas las cosas que quedamos \nPor eso aún puedes reclamar otro día para poder hacer las cosas que nos faltaron, así como costruir una casita de jengibre ❤️✨" },
+  /* 9  */ { tipo: "mixto", src: "regalos/9.jpg", titulo: "Palabras de un subdito JAJA ❤️", texto: "Espero que nunca te falten motivos para sonreír y personas que te recuerden lo increíble que eres. A veces uno coincide con personas que hacen más bonitos los días sin siquiera proponérselo, y me alegra mucho que tú seas una de ellas. 🫶🏻" },
+  /* 10 */ { tipo: "mixto", titulo: "Otro Regalo 🎁", src: "regalos/10.jpg", texto: "Mente de Tiburón, estas de suerte te topaste con este presente 🫶🏻 no olvides canjearlo la proxima que nos veamos" },
   /* 11 */ { tipo: "mixto", src: "11.gif", titulo: "Otra cosa mas que podemos hacer 📝", texto: "No pudimos sacar los prohibidos asi que la proxima podemos sacar los navideños 🎄🕺 JAJAJA", musica: "navidad.mp3" },
-  /* 12 */ { tipo: "texto", titulo: "Regalo 12", texto: "Escribe aquí tu mensaje." },
+  /* 12 */ { tipo: "texto", titulo: "Fallos técnicos 🔧🥺", texto: "Se presentaron fallos el día de hoy, por las molestias presentadas a cambio podra escoger una opción", pregunta: "¿Qué te gustaria hacer nuestra próxima cita? 🫶🏻❤️", opciones: [
+    { texto: "Hacer un Picnic 🧺☀️",  imagen: "picnic.jpg",  mensaje: "Va ya llevare todo! 🫶🏻😄" },
+    { texto: "Un combate 1 a 1 🥊💥", imagen: "fight.jpg", mensaje: "Uyyy no tendras la minima oportunidad!! 👊🫶🏻" },
+    { texto: "Ver una peli en el cine 🎞️🍿", imagen: "cine.jpg",   mensaje: "Ahí vemos quien come mas canguil 🫶🏻😌" },] },
   /* 13 */ { tipo: "texto", titulo: "Regalo 13", texto: "Escribe aquí tu mensaje." },
   /* 14 */ { tipo: "texto", titulo: "Regalo 14", texto: "Escribe aquí tu mensaje." },
   /* 15 */ { tipo: "texto", titulo: "Regalo 15", texto: "Escribe aquí tu mensaje." },
@@ -80,9 +88,9 @@ function diaActual() {
    Abre index.html?reiniciar una vez en tu navegador y quedan cerrados otra vez. */
 if (new URLSearchParams(location.search).has("reiniciar")) {
   try {
-    // borra cualquier calendario guardado (de cualquier año), no solo el actual
+    // borra los regalos abiertos (de cualquier año) y también las opciones elegidas
     Object.keys(localStorage)
-      .filter((k) => k.startsWith("adviento_abiertos_"))
+      .filter((k) => k.startsWith("adviento_abiertos_") || k.startsWith("eleccion-"))
       .forEach((k) => localStorage.removeItem(k));
   } catch { /* sin almacenamiento */ }
   try {
@@ -270,7 +278,94 @@ function mostrarRegalo(n) {
       cuerpo.appendChild(p);
     }
   }
+  if (r.opciones && r.opciones.length) pintarOpciones(n, r, cuerpo);
   cuerpo.scrollTop = 0;
+}
+
+/* ----- Elegir una opción y avisarte por notificación ----- */
+function notificar(titulo, mensaje) {
+  // petición "simple" (texto plano, sin cabeceras): no necesita permisos CORS y funciona en todos los navegadores
+  const url = `https://ntfy.sh/${encodeURIComponent(CONFIG.ntfyTema)}?title=${encodeURIComponent(titulo)}&tags=gift`;
+  return fetch(url, { method: "POST", mode: "no-cors", body: mensaje });
+}
+
+// Cada opción puede ser un texto ("Pizza") o un objeto { texto, imagen, mensaje }
+function normalizarOpcion(o) {
+  return typeof o === "string" ? { texto: o } : o;
+}
+
+function pintarOpciones(n, r, cuerpo) {
+  const clave = `eleccion-${n}`;
+  let guardada = null;
+  try { guardada = localStorage.getItem(clave); } catch (e) {}
+
+  const caja = document.createElement("div");
+  caja.className = "opciones";
+  caja.style.cssText = "width:100%;display:flex;flex-direction:column;align-items:center;margin-top:12px;";
+  cuerpo.appendChild(caja);
+
+  const opciones = r.opciones.map(normalizarOpcion);
+
+  function mostrarElegida(op) {                    // muestra lo que eligió, con su imagen y mensaje
+    caja.innerHTML = "";
+    const t = document.createElement("p");
+    t.className = "pie";
+    t.textContent = `Elegiste: ${op.texto} ✨`;
+    caja.appendChild(t);
+    if (op.imagen) {
+      const img = new Image();
+      img.alt = op.texto;
+      img.style.marginTop = "8px";
+      img.onerror = () => img.remove();
+      img.src = op.imagen;
+      caja.appendChild(img);
+    }
+    if (op.mensaje) {
+      const m = document.createElement("p");
+      m.className = "carta";
+      m.style.marginTop = "8px";
+      m.textContent = op.mensaje;
+      caja.appendChild(m);
+    }
+    cuerpo.scrollTo({ top: cuerpo.scrollHeight, behavior: "smooth" });
+  }
+
+  const previa = opciones.find((o) => o.texto === guardada);
+  if (previa) { mostrarElegida(previa); return; }  // ya eligió antes: no puede cambiar
+
+  if (r.pregunta) {
+    const q = document.createElement("p");
+    q.className = "carta";
+    q.style.marginBottom = "6px";
+    q.textContent = r.pregunta;
+    caja.appendChild(q);
+  }
+  const fila = document.createElement("div");
+  fila.style.cssText = "display:flex;flex-wrap:wrap;justify-content:center;gap:8px;";
+  caja.appendChild(fila);
+  const estado = document.createElement("p");
+  estado.className = "pie";
+  caja.appendChild(estado);
+
+  opciones.forEach((op) => {
+    const bt = document.createElement("button");
+    bt.className = "btn-llenar";
+    bt.textContent = op.texto;
+    bt.onclick = () => {
+      fila.querySelectorAll("button").forEach((x) => (x.disabled = true));
+      estado.textContent = "Enviando…";
+      notificar(`Regalo ${n} 🎁`, `Eligió: ${op.texto}`)
+        .then(() => {
+          try { localStorage.setItem(clave, op.texto); } catch (e) {}
+          mostrarElegida(op);
+        })
+        .catch(() => {
+          estado.textContent = "No se pudo enviar, intenta de nuevo.";
+          fila.querySelectorAll("button").forEach((x) => (x.disabled = false));
+        });
+    };
+    fila.appendChild(bt);
+  });
 }
 
 /* ----- Música al abrir un regalo ----- */
