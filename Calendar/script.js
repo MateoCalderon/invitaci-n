@@ -33,7 +33,7 @@ const CONFIG = {
 const REGALOS = [
   /* 1  */ { tipo: "mixto", src: "cafe.jpg", texto: "Lindo Diciembre 🫶. \nPodemos comenzar con un café, no olvides pedirmelo Mente de Tiburón." },
   /* 2  */ { tipo: "mixto", src: "chimenea.gif", titulo: "La mejor Patrona", texto: "Me encanta cómo contigo todo es natural y podemos hablar y hasta llegar a reflexionar muchas cosas, se siente tan calido que puedo llegar a hablar horas contigo ❤️." },
-  /* 3  */ { tipo: "mixto", src: "cafe.jpg", titulo: "Un Presente", texto: "Te ganaste este regalo! Puedes canjearlo cuando nos veamos 🥰" },
+  /* 3  */ { tipo: "mixto", src: "rosas.jpg", titulo: "Un Presente", texto: "Te ganaste este regalo! Puedes canjearlo cuando nos veamos 🥰" },
   /* 4  */ { tipo: "mixto", titulo: "Otro Presente", src: "medias.jpg", texto: "Estas muy afortunada! ✨ Puedes canjearlo para ir a la par" },
   /* 5  */ { tipo: "mixto", titulo: "Para recordarte que eres una gran persona 🫶❤️", src: "perrito.gif", texto: "Llegaras muy lejos Mente de Tiburón jamás dudes de eso" },
   /* 6  */ { tipo: "mixto", titulo: "✨Hoy es el diaaa!!!✨", src: "amigos.jpg", texto: "Este día te lo dedico a tí 🫶❤️ espero que te guste!! \nSin importar que suceda, eres de las personas mas bonitas que he podido conocer" },
@@ -46,7 +46,7 @@ const REGALOS = [
     { texto: "Hacer un Picnic 🧺☀️",  imagen: "picnic.jpg",  mensaje: "Va ya llevare todo! 🫶🏻😄" },
     { texto: "Un combate 1 a 1 🥊💥", imagen: "fight.jpg", mensaje: "Uyyy no tendras la minima oportunidad!! 👊🫶🏻" },
     { texto: "Ver una peli en el cine 🎞️🍿", imagen: "cine.jpg",   mensaje: "Ahí vemos quien come mas canguil 🫶🏻😌" },] },
-  /* 13 */ { tipo: "texto", titulo: "Regalo 13", texto: "Escribe aquí tu mensaje." },
+  /* 13 */ { tipo: "mixto", src: "caramelo.jpg", titulo: "Ya una semana 🥺", texto: "Sigo sin creer que ya ha pasado una semana desde que nos vimos Mente de Tiburón 🫶🏻❤️ \nEspero poder estar juntos otra vez, me lo pasé genial a tu lado. \nHasta eso un abrazote con cariño!! y una fundita de caramelos. 😌🍬" },
   /* 14 */ { tipo: "texto", titulo: "Regalo 14", texto: "Escribe aquí tu mensaje." },
   /* 15 */ { tipo: "texto", titulo: "Regalo 15", texto: "Escribe aquí tu mensaje." },
   /* 16 */ { tipo: "texto", titulo: "Regalo 16", texto: "Escribe aquí tu mensaje." },
