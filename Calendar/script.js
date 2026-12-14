@@ -47,7 +47,10 @@ const REGALOS = [
     { texto: "Un combate 1 a 1 🥊💥", imagen: "fight.jpg", mensaje: "Uyyy no tendras la minima oportunidad!! 👊🫶🏻" },
     { texto: "Ver una peli en el cine 🎞️🍿", imagen: "cine.jpg",   mensaje: "Ahí vemos quien come mas canguil 🫶🏻😌" },] },
   /* 13 */ { tipo: "mixto", src: "caramelo.jpg", titulo: "Ya una semana 🥺", texto: "Sigo sin creer que ya ha pasado una semana desde que nos vimos Mente de Tiburón 🫶🏻❤️ \nEspero poder estar juntos otra vez, me lo pasé genial a tu lado. \nHasta eso un abrazote con cariño!! y una fundita de caramelos. 😌🍬" },
-  /* 14 */ { tipo: "texto", titulo: "Regalo 14", texto: "Escribe aquí tu mensaje." },
+  /* 14 */ { tipo: "texto", titulo: "Día de prueba 📝", texto: "Lo sé, lo sé, es feo una prueba sorpresa 🫠 pero tiene su lado bueno!! Si respondes bien podrás llevarte un premio 🏆 \n¿Qué crees que es lo que más me gusta de mi Patrona? ❤️ psdt: El premio es sorpresa!", opciones: [
+    { texto: "Sus ojos, todos bellos y hermosos!!✨",  imagen: "mal.jpg",  mensaje: "Aunque si son ojos muy bonitos, no es lo que me llamo la atención sobre mi Patrona 🫶🏻😌" },
+    { texto: "Su risa y sonrisa toda radiante 🫶🏻❤️", imagen: "mal.jpg", mensaje: "Uyyy aunque si me quedo muy flipado, no es lo que más me gusta 🫶🏻😌" },
+    { texto: "Su forma de pensar y ver las cosas 🤔", imagen: "ok.gif",   mensaje: "SIII!! es lo que más me gusta, desde que la conoci he aprendido a ver muchas cosas de diferente perspectiva 🫶🏻" },] },
   /* 15 */ { tipo: "texto", titulo: "Regalo 15", texto: "Escribe aquí tu mensaje." },
   /* 16 */ { tipo: "texto", titulo: "Regalo 16", texto: "Escribe aquí tu mensaje." },
   /* 17 */ { tipo: "texto", titulo: "Regalo 17", texto: "Escribe aquí tu mensaje." },
